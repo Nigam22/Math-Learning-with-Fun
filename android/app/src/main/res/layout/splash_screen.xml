@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kid-friendly splash screen with fun animations -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/launch_background">
+
+    <!-- App Icon (centered) with initial state for bounce animation -->
+    <ImageView
+        android:id="@+id/app_icon"
+        android:layout_width="140dp"
+        android:layout_height="140dp"
+        android:layout_centerInParent="true"
+        android:layout_marginTop="-80dp"
+        android:src="@mipmap/ic_launcher"
+        android:scaleType="centerInside" />
+
+    <!-- App Title with initial alpha 0 for fade animation -->
+    <TextView
+        android:id="@+id/app_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_below="@+id/app_icon"
+        android:layout_marginTop="32dp"
+        android:text="Math Quiz"
+        android:textColor="#FFFFFF"
+        android:textSize="36sp"
+        android:textStyle="bold"
+        android:shadowColor="#80000000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="10"
+        android:alpha="0" />
+
+    <!-- App Subtitle with initial alpha 0 for slide animation -->
+    <TextView
+        android:id="@+id/app_subtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_below="@+id/app_title"
+        android:layout_marginTop="12dp"
+        android:text="with fun challenges"
+        android:textColor="#E0FFFFFF"
+        android:textSize="18sp"
+        android:textStyle="italic"
+        android:alpha="0" />
+
+    <!-- Loading container at bottom -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="60dp"
+        android:orientation="vertical"
+        android:paddingHorizontal="48dp">
+
+        <!-- Loading text with fun emoji -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginBottom="16dp"
+            android:text="Loading Fun... 🎮"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <!-- Horizontal progress bar with faster animation -->
+        <ProgressBar
+            android:id="@+id/loading_progress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="8dp"
+            android:progressDrawable="@drawable/splash_loading_bar"
+            android:indeterminate="false"
+            android:max="100"
+            android:progress="0" />
+    </LinearLayout>
+
+</RelativeLayout>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Fun Quiz - Icon Generator</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        h1 {
+            color: #5E35B1;
+        }
+        .canvas-container {
+            margin: 20px 0;
+        }
+        canvas {
+            border: 2px solid #333;
+            border-radius: 20px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            background: linear-gradient(135deg, #5E35B1, #2196F3);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        .info {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            max-width: 600px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧮 Math Fun Quiz - Icon Generator</h1>
+    
+    <div class="canvas-container">
+        <h3>Main Icon (1024x1024)</h3>
+        <canvas id="mainCanvas" width="1024" height="1024"></canvas>
+    </div>
+    
+    <div class="canvas-container">
+        <h3>Foreground Icon (432x432)</h3>
+        <canvas id="foregroundCanvas" width="512" height="512"></canvas>
+    </div>
+    
+    <button onclick="downloadMainIcon()">Download Main Icon (app_icon.png)</button>
+    <button onclick="downloadForegroundIcon()">Download Foreground Icon (app_icon_foreground.png)</button>
+    
+    <div class="info">
+        <h3>Instructions:</h3>
+        <ol>
+            <li>Click the buttons above to download both icon files</li>
+            <li>Save them to: <code>assets/icon/</code></li>
+            <li>Run: <code>flutter pub get</code></li>
+            <li>Run: <code>flutter pub run flutter_launcher_icons</code></li>
+            <li>Rebuild your app!</li>
+        </ol>
+    </div>
+
+    <script>
+        // Draw Main Icon (1024x1024)
+        function drawMainIcon() {
+            const canvas = document.getElementById('mainCanvas');
+            const ctx = canvas.getContext('2d');
+            const size = 1024;
+            
+            // Purple to Blue gradient background
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#5E35B1');
+            gradient.addColorStop(0.5, '#7E57C2');
+            gradient.addColorStop(1, '#2196F3');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Draw brain outline
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 20;
+            ctx.fillStyle = '#FFFFFF';
+            
+            // Brain shape (simplified)
+            ctx.beginPath();
+            ctx.arc(size * 0.35, size * 0.4, 140, 0, Math.PI * 2);
+            ctx.arc(size * 0.65, size * 0.4, 140, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Brain center
+            ctx.fillRect(size * 0.35 - 70, size * 0.4 - 40, 300, 280);
+            
+            // Brain details (wavy lines)
+            ctx.strokeStyle = '#5E35B1';
+            ctx.lineWidth = 12;
+            for (let i = 0; i < 5; i++) {
+                ctx.beginPath();
+                ctx.moveTo(size * 0.35, size * 0.3 + i * 40);
+                ctx.quadraticCurveTo(size * 0.4, size * 0.32 + i * 40, size * 0.45, size * 0.3 + i * 40);
+                ctx.quadraticCurveTo(size * 0.5, size * 0.28 + i * 40, size * 0.55, size * 0.3 + i * 40);
+                ctx.quadraticCurveTo(size * 0.6, size * 0.32 + i * 40, size * 0.65, size * 0.3 + i * 40);
+                ctx.stroke();
+            }
+            
+            // Draw numbers (123)
+            ctx.fillStyle = '#FFD700';
+            ctx.font = 'bold 280px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('123', size * 0.5, size * 0.72);
+            
+            // Add shadow to numbers
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.3)';
+            ctx.shadowBlur = 15;
+            ctx.shadowOffsetX = 5;
+            ctx.shadowOffsetY = 5;
+            
+            // Math symbols
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 120px Arial';
+            ctx.fillText('+', size * 0.2, size * 0.2);
+            ctx.fillText('×', size * 0.8, size * 0.25);
+            ctx.fillText('=', size * 0.85, size * 0.75);
+            ctx.fillText('−', size * 0.15, size * 0.8);
+        }
+        
+        // Draw Foreground Icon (432x432 - for adaptive icon)
+        function drawForegroundIcon() {
+            const canvas = document.getElementById('foregroundCanvas');
+            const ctx = canvas.getContext('2d');
+            const size = 512;
+            
+            // Transparent background
+            ctx.clearRect(0, 0, size, size);
+            
+            // Draw brain outline
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 8;
+            ctx.fillStyle = '#FFFFFF';
+            
+            // Brain shape (simplified)
+            ctx.beginPath();
+            ctx.arc(size * 0.35, size * 0.35, 60, 0, Math.PI * 2);
+            ctx.arc(size * 0.65, size * 0.35, 60, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Brain center
+            ctx.fillRect(size * 0.35 - 30, size * 0.35 - 20, 130, 120);
+            
+            // Brain details
+            ctx.strokeStyle = '#5E35B1';
+            ctx.lineWidth = 5;
+            for (let i = 0; i < 3; i++) {
+                ctx.beginPath();
+                ctx.moveTo(size * 0.35, size * 0.28 + i * 18);
+                ctx.quadraticCurveTo(size * 0.4, size * 0.29 + i * 18, size * 0.45, size * 0.28 + i * 18);
+                ctx.quadraticCurveTo(size * 0.5, size * 0.27 + i * 18, size * 0.55, size * 0.28 + i * 18);
+                ctx.quadraticCurveTo(size * 0.6, size * 0.29 + i * 18, size * 0.65, size * 0.28 + i * 18);
+                ctx.stroke();
+            }
+            
+            // Draw numbers (123)
+            ctx.fillStyle = '#FFD700';
+            ctx.font = 'bold 120px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.3)';
+            ctx.shadowBlur = 8;
+            ctx.shadowOffsetX = 3;
+            ctx.shadowOffsetY = 3;
+            ctx.fillText('123', size * 0.5, size * 0.68);
+        }
+        
+        // Download functions
+        function downloadMainIcon() {
+            const canvas = document.getElementById('mainCanvas');
+            const link = document.createElement('a');
+            link.download = 'app_icon.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+        
+        function downloadForegroundIcon() {
+            const canvas = document.getElementById('foregroundCanvas');
+            const link = document.createElement('a');
+            link.download = 'app_icon_foreground.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+        
+        // Draw icons on page load
+        window.onload = function() {
+            drawMainIcon();
+            drawForegroundIcon();
+        };
+    </script>
+</body>
+</html>

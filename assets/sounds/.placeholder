@@ -1,0 +1,9 @@
+Sound files directory
+
+To add real sound effects, place your audio files here:
+- correct.mp3 - High-pitched positive ding (0.3-0.5 seconds)
+- wrong.mp3 - Gentle buzzer sound (0.3-0.5 seconds)
+- complete.mp3 - "Level complete" sound (0.5-0.8 seconds)
+- background.mp3 - Soft, loopable background music (2-5 minutes or longer)
+
+The app will gracefully fall back to console messages if these files aren't present.

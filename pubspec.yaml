@@ -1,0 +1,45 @@
+name: math_fun_quiz
+description: A fun math quiz game for kids aged 6-12
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.2
+  google_fonts: ^6.1.0
+  confetti: ^0.7.0
+  shared_preferences: ^2.2.2
+  just_audio: ^0.9.36
+  intl: ^0.19.0
+  uuid: ^4.0.0
+  google_mobile_ads: ^5.1.0
+  in_app_purchase: ^3.1.11
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/sounds/
+    - assets/icon/icon.png
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon/icon.png"
+  # Use adaptive icon with white background to show full icon without heavy cropping
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/icon/icon.png"
+  min_sdk_android: 21
+  remove_alpha_ios: true
+  # This prevents the 66% center crop - shows more of the icon
+  adaptive_icon_foreground_inset: 16

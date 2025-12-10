@@ -1,0 +1,17 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.math_fun_quiz">
+
+    <!-- Internet permission -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <application
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher">
+
+        <!-- Keep debug-only entries minimal to avoid manifest-merge conflicts.
+             Activity and flutterEmbedding metadata are defined in main manifest.
+             AdMob App ID is defined in main manifest only.
+             App label is defined in main manifest only.
+         -->
+    </application>
+</manifest>
